@@ -1,0 +1,52 @@
+{% for partner in partners %}
+    <tr class="border-b border-grey-light">
+        <td class="p-5 px-4">
+            <span class="font-bold">{{ partner.title }}</span>
+            <div class="flex mt-3">
+                <a href="{{ 'akt'|page({id: partner.id}) }}"
+                   class="btn__organizations bg-sky-blue mr-3 no-underline text-white rounded py-1 px-2">Акт сверки</a>
+                <a href="/orders"
+                   class="btn__organizations bg-red mr-3 no-underline text-white rounded py-1 px-2">Выставить счет</a>
+            </div>
+        </td>
+        <td class="p-5 px-4">
+            <span class="font-bold">
+                {{ partner.debt ? : 0 }}
+            </span>
+            <div class="flex mt-3">
+                <form data-request="onRemindDebt" data-request-flash>
+                    <input type="hidden" name="partner_id" value="{{ partner.id }}">
+                    <button
+                        class="btn__organizations
+                        bg-teal mr-3 no-underline
+                        text-white rounded py-1 px-2">
+                        Напомнить о задолженности
+                    </button>
+                </form>
+            </div>
+        </td>
+        <td class="align-top p-5 px-4">
+			<span class="font-bold">
+                 {{ partner.down_payments ? : 0 }}
+			</span>
+        </td>
+        <td class="align-top p-5 px-4">
+            <a href="{{ 'set/edit_partner'|page({ partner_id: partner.id }) }}"><span
+                    class="flex items-center justify-center bg-teal w-8 h-8 mx-auto cursor-pointer rounded-full"><img
+                        src="{{ 'assets/img/pencil-white.png'|theme }}" alt=""></span></a>
+        </td>
+    </tr>
+{% else %}
+    <tr class="border-b border-grey-light">
+        <td class="p-5 px-4" colspan="3">
+            Контрагенты не найдены.
+        </td>
+    </tr>
+{% endfor %}
+{% put scripts %}
+    <script>
+        function uploadButton() {
+            $('.bankBillInput').click();
+        }
+    </script>
+{% endput %}

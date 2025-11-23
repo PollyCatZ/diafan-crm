@@ -1,0 +1,10 @@
+name: Subscriptions
+form: $/wms/crm/models/subscription/fields.yaml
+modelClass: Wms\Crm\Models\Subscription
+defaultRedirect: wms/crm/subscriptions
+create:
+    redirect: 'wms/crm/subscriptions/update/:id'
+    redirectClose: wms/crm/subscriptions
+update:
+    redirect: wms/crm/subscriptions
+    redirectClose: wms/crm/subscriptions

@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Document
+
+# Model Form Field configuration
+form: $/wms/crm/models/document/fields.yaml
+
+# Model Class name
+modelClass: Wms\Crm\Models\Document
+
+# Default redirect location
+defaultRedirect: wms/crm/documents
+
+# Create page
+create:
+    title: Create Document
+    redirect: wms/crm/documents/update/:id
+    redirectClose: wms/crm/documents
+
+# Update page
+update:
+    title: Edit Document
+    redirect: wms/crm/documents
+    redirectClose: wms/crm/documents
+
+# Preview page
+preview:
+    title: Preview Document

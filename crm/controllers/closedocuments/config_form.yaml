@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Close Document
+
+# Model Form Field configuration
+form: $/wms/crm/models/closedocument/fields.yaml
+
+# Model Class name
+modelClass: Wms\Crm\Models\CloseDocument
+
+# Default redirect location
+defaultRedirect: wms/crm/closedocuments
+
+# Create page
+create:
+    title: Create Close Document
+    redirect: wms/crm/closedocuments/update/:id
+    redirectClose: wms/crm/closedocuments
+
+# Update page
+update:
+    title: Edit Close Document
+    redirect: wms/crm/closedocuments
+    redirectClose: wms/crm/closedocuments
+
+# Preview page
+preview:
+    title: Preview Close Document

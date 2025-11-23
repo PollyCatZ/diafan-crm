@@ -1,0 +1,385 @@
+<div class="container mx-auto bg-white mt-6 mb-8 p-4 pt-6 pb-12 text-purple-darkest rounded">
+    <h1 class="text-lg border-b border-grey-light pb-4 font-segoe-semi-bold">
+        {% if edit %}РЕДАКТИРОВАТЬ КОМПАНИЮ{% else %}ДОБАВИТЬ КОМПАНИЮ{% endif %}
+    </h1>
+    <div class="flex mt-6">
+        <div class="w-8">
+            <img src="https://job-starter.ru/themes/default/assets/img/info.png" alt="">
+        </div>
+        <p class="text-my-grey text-sm">Поля отмеченные
+            <span class="text-red text-base">*</span> обязательны для заполнения
+        </p>
+    </div>
+    <div class="flex mt-6 flex-col lg:flex-row">
+        <form id="innForm" class="mb-4 lg:flex-1 lg:mr-8">
+            <div>
+                <label for="innFormInput" class="text-purple-darkest mb-2 block text-bold">
+                    Данные контрагента по ИНН
+                </label>
+            </div>
+            <div>
+                <input id="innFormInput" name="q" class="border border-grey-light opacity-75 w-3/5 p-2 rounded"
+                       type="text" autocomplete="off" placeholder="Введите ИНН или название">
+                <button type="submit" class="btn__purple mt-1 mx-3">Запрос</button>
+            </div>
+        </form>
+        <form id="bikForm" class="mb-4 lg:flex-1 lg:mr-8">
+            <div>
+                <label for="bikFormInput" class="text-purple-darkest mb-2 block text-bold">Данные банка по БИК</label>
+            </div>
+            <div>
+                <input id="bikFormInput" name="q" class="border border-grey-light opacity-75 w-3/5 p-2 rounded"
+                       type="text" autocomplete="off" placeholder="Введите БИК">
+                <button type="submit" class="btn__purple mt-1 mx-3">Запрос</button>
+            </div>
+        </form>
+    </div>
+    <form class="border-b border-grey-light pb-10 mb-8" data-request="onSavePartner" data-request-validate=""
+          autocomplete="off">
+        <h3 class="text-base font-segoe-semi-bold pt-6 text-purple-darkest">
+            1. Информация о компании
+        </h3>
+        <input type="hidden" name="company_id" value="13">
+        <div class="flex mt-6 flex-col lg:flex-row">
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">Название компании<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="title" name="title" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.title }}">
+                    <div data-validate-for="title" class="text-red"></div>
+                </div>
+            </div>
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">ИНН <span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="inn" name="inn" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.inn }}">
+                    <div data-validate-for="inn" class="text-red"></div>
+                </div>
+            </div>
+            <div class="mr-4 lg:flex-1">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block">КПП <span
+                            class="text-red text-base"></span></label>
+                </div>
+                <div>
+                    <input id="kpp" name="kpp" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.kpp }}">
+                </div>
+            </div>
+            <div class="mb-4 mr-2 lg:flex-1">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block">ОГРН <span class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="ogrn" name="ogrn" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.ogrn }}">
+                    <div data-validate-for="ogrn" class="text-red"></div>
+                </div>
+            </div>
+        </div>
+        <div class="flex mt-6 flex-col lg:flex-row">
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">Юридический адрес<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="legal_address" name="legal_address" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.legal_address }}">
+                    <div data-validate-for="legal_address" class="text-red"></div>
+                </div>
+            </div>
+            <div class="mb-4 lg:flex-1">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block">Адрес для корреспонденции<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="actual_address" name="actual_address" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.actual_address }}">
+                    <div data-validate-for="actual_address" class="text-red"></div>
+                </div>
+            </div>
+        </div>
+        <h3 class="text-base font-segoe-semi-bold pt-6 text-purple-darkest">
+            2. Платежные реквизиты
+        </h3>
+        <div class="flex mt-6 flex-col lg:flex-row">
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">Наименование банка<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="bank_title" name="bank_title" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.bank_title }}">
+                    <div data-validate-for="bank_title" class="text-red"></div>
+                </div>
+            </div>
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">Расчётный счёт<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input name="rs" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" id="rs" value="{{ company.rs }}">
+                    <div data-validate-for="rs_ks" class="text-red"></div>
+                </div>
+            </div>
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">Корреспондетский счёт<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input name="ks" id="ks" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.ks }}">
+                    <div data-validate-for="rs_ks" class="text-red"></div>
+                </div>
+            </div>
+            <div class="mb-4 lg:flex-1">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block">БИК<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="bik" name="bik" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.bik }}">
+                    <div data-validate-for="bik" class="text-red"></div>
+                </div>
+            </div>
+        </div>
+        <div class="flex mt-6 flex-col lg:flex-row">
+            <div class="mb-4 lg:flex-1 lg:mr-8">
+                <div>
+                    <label for="" class="text-purple-darkest mb-2 block text-bold">Юридический адрес банка<span
+                            class="text-red text-base">*</span></label>
+                </div>
+                <div>
+                    <input id="bank_address" name="bank_address" type="text"
+                           class="border border-grey-light opacity-75 w-full p-2 rounded"
+                           autocomplete="off" value="{{ company.bank_address }}">
+                    <div data-validate-for="bank_address" class="text-red"></div>
+                </div>
+            </div>
+        </div>
+        {% if edit %}
+            <h3 class="text-base font-segoe-semi-bold pt-6 text-purple-darkest">
+                3. Представители
+            </h3>
+            <div id="represents">
+                <p style="margin-top: 10px; color: crimson; width: 700px;">Первый добавленный представитель - это директор компании. <br>Необходимо указать его в склонении, например Иванова Ивана Ивановича. <br>Данная информация пойдет в договор</p>
+                {% partial __SELF__~"::make_represents" represents = company.represents %}
+            </div>
+            <h3 class="text-base font-segoe-semi-bold pt-6 text-purple-darkest">
+                4. Формирование прайса
+            </h3>
+            <div id="services">
+                {% partial __SELF__~"::make_services" services = company.services %}
+            </div>
+            {% if company.doc or company.pdf %}
+                <h3 class="text-base font-segoe-semi-bold pt-6 text-purple-darkest">
+                    5. Отправить договор клиенту
+                </h3>
+                <div id="sendRepresents">
+                    {% partial __SELF__~"::make_represents_chbk" represents = company.represents %}
+                </div>
+            {% endif %}
+        {% endif %}
+        <div class="flex flex-col md:flex-row">
+            <a href="{{ 'set/partners'|page }}" class="btn__grey mt-4 mx-3 no-underline">Отмена</a>
+            {% if edit %}
+                <input type="hidden" name="edit" value="1">
+            {% endif %}
+            <button type="submit" class="btn__teal mt-4 mx-3">{% if edit %}Редактировать{% else %}Добавить{% endif %}
+                контрагента
+            </button>
+        </div>
+    </form>
+</div>
+
+{% put customScripts %}
+    <script>
+        $(document).ready(function () {
+		
+			// Проверка доступности полей формы при загрузке
+            function checkFormFields() {
+                const fields = [
+                    { id: 'title', selector: '#title' },
+                    { id: 'inn', selector: '#inn' },
+                    { id: 'kpp', selector: '#kpp' },
+                    { id: 'ogrn', selector: '#ogrn' },
+                    { id: 'legal_address', selector: '#legal_address' },
+                    { id: 'actual_address', selector: '#actual_address' },
+                    { id: 'bank_title', selector: '#bank_title' },
+                    { id: 'rs', selector: '#rs' },
+                    { id: 'ks', selector: '#ks' },
+                    { id: 'bik', selector: '#bik' },
+                    { id: 'bank_address', selector: '#bank_address' }
+                ];
+                console.log('Form fields availability:');
+                fields.forEach(field => {
+                    console.log(`${field.id}:`, $(document).find(field.selector).length);
+                });
+            }
+            checkFormFields();
+
+            // Функция для заполнения полей с отложенной попыткой
+            function fillInnFields(data) {
+                const fields = {
+                    title: data.name && data.name.short_with_opf ? data.name.short_with_opf : '',
+                    inn: data.inn || '',
+                    kpp: data.kpp || '',
+                    ogrn: data.ogrn || '',
+                    legal_address: data.address && data.address.unrestricted_value ? data.address.unrestricted_value : '',
+                    actual_address: data.address && data.address.unrestricted_value ? data.address.unrestricted_value : ''
+                };
+
+                function tryFill(attempt = 1) {
+                    const maxAttempts = 3;
+                    let allFieldsFound = true;
+                    for (const [key, value] of Object.entries(fields)) {
+                        const $field = $(document).find(`#${key}`);
+                        if ($field.length) {
+                            $field.val(value);
+                            console.log(`Filled ${key}:`, value);
+                        } else {
+                            console.warn(`Field #${key} not found on attempt ${attempt}`);
+                            allFieldsFound = false;
+                        }
+                    }
+                    if (!allFieldsFound && attempt < maxAttempts) {
+                        console.log(`Retrying fill attempt ${attempt + 1} in 500ms...`);
+                        setTimeout(() => tryFill(attempt + 1), 500);
+                    } else if (!allFieldsFound) {
+                        console.log('Ошибка: Не удалось найти некоторые поля формы для заполнения.');
+                    } else {
+                        console.log('Данные по ИНН успешно заполнены');
+                    }
+                }
+                tryFill();
+            }
+
+            // Обработчик для формы ИНН
+            $('#innForm').on('submit', function (e) {
+                e.preventDefault();
+                const query = $('#innFormInput').val().trim();
+                if (!query) {
+                    console.warn('INN input is empty');
+                    return false;
+                }
+
+                $.ajax({
+                    url: '/api/dadata-suggestions/suggest/party',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ query: query, type: 'party' }),
+                    success: function (response) {       
+
+                        // Парсим ответ, если он строка
+                        let parsedResponse = response;
+                        if (typeof response === 'string') {
+                            try {
+                                parsedResponse = JSON.parse(response);                            
+                            } catch (e) {
+                                console.error('Failed to parse JSON response:', e);
+                                return;
+                            }
+                        }
+
+                        if (parsedResponse && parsedResponse.suggestions && parsedResponse.suggestions.length) {
+                            const suggestion = parsedResponse.suggestions[0];
+                            const data = suggestion.data;                 
+                            fillInnFields(data);
+                        } else {
+                            console.warn('No suggestions found for INN:', query);
+                            console.log('Response structure:', JSON.stringify(parsedResponse, null, 2));
+                            console.log('Данные по ИНН не найдены');
+                        }
+                    },
+                    error: function (error) {
+                        console.error('DaData INN request error:', error);
+                    }
+                });
+                return false;
+            });
+
+            // Обработчик для формы БИК
+            $('#bikForm').on('submit', function (e) {
+                e.preventDefault();
+                const query = $('#bikFormInput').val().trim();
+                if (!query) {
+                    console.warn('BIK input is empty');        
+                    return false;
+                }
+
+                $.ajax({
+                    url: '/api/dadata-suggestions/suggest/bank',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ query: query, type: 'bank' }),
+                    success: function (response) {
+                        // Парсим ответ, если он строка
+                        let parsedResponse = response;
+                        if (typeof response === 'string') {
+                            try {
+                                parsedResponse = JSON.parse(response);
+                                console.log('Parsed BIK response:', parsedResponse);
+                            } catch (e) {
+                                console.error('Failed to parse BIK JSON response:', e);
+                                return;
+                            }
+                        }
+
+                        if (parsedResponse && parsedResponse.suggestions && parsedResponse.suggestions.length) {
+                            const suggestion = parsedResponse.suggestions[0];
+                            const data = suggestion.data;
+                            $('#bank_title').val(suggestion.value || '');
+                            $('#bik').val(data.bic || '');
+                            $('#bank_address').val(data.address && data.address.unrestricted_value ? data.address.unrestricted_value : '');
+                            $('#ks').val(data.correspondent_account || '');
+                        } else {
+                            console.warn('No suggestions found for BIK:', query);
+                        }
+                    },
+                    error: function (error) {
+                        console.error('DaData BIK request error:', error);
+                        console.log('Ошибка запроса к DaData');
+                    }
+                });
+                return false;
+            });
+
+            // MutationObserver для отслеживания появления полей формы
+            const observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    if (mutation.addedNodes.length) {
+                        checkFormFields();
+                    }
+                });
+            });
+
+            // Наблюдаем за изменениями в DOM
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        });
+    </script>
+{% endput %}

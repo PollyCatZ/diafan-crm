@@ -1,0 +1,60 @@
+<div class="mt-4">
+	{% for rep in represents %}
+	<div class="p-1">
+		{{ loop.index }} - {{ rep.name }} {{ rep.phone }} {{ rep.email }} <button type="button" data-request="onDelRepresent" data-request-data="represent_id: '{{ rep.id }}'" data-request-confirm="Вы действительно хотите удалить представителя?" class="pr-6 pl-3"><span class="flex items-center justify-center w-8 h-8 mx-auto cursor-pointer rounded-full"><img src="{{ 'assets/img/times.png'|theme }}"></span></button>
+	</div>
+	{% else %}
+		В данной компании отсутствуют представители.
+	{% endfor %}
+</div>
+<div id="addRepresentForm" style="display: none;">
+	<div class="flex flex-col mt-6 lg:flex-row" >
+		<div class="mb-4 lg:flex-1 lg:mr-8">
+			<div>
+				<label for="" class="text-purple-darkest mb-2 block text-bold">ФИО<span
+						class="text-red text-base">*</span></label>
+			</div>
+			<div>
+				<input name="rep_name" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					autocomplete="off" value="">
+				<div data-validate-for="rep_name" class="text-red"></div>
+			</div>
+		</div>
+		<div class="mb-4 lg:flex-1 lg:mr-8">
+			<div>
+				<label for="" class="text-purple-darkest mb-2 block text-bold">Телефон<span
+						class="text-red text-base">*</span></label>
+			</div>
+			<div>
+				<input name="rep_phone" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					autocomplete="off" value="">
+				<div data-validate-for="rep_phone" class="text-red"></div>
+			</div>
+		</div>
+
+		<div class="mb-4 lg:flex-1">
+			<div>
+				<label for="" class="text-purple-darkest mb-2 block">Эл. почта<span
+						class="text-red text-base">*</span></label>
+			</div>
+			<div>
+				<input name="rep_email" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					autocomplete="off" value="">
+				<div data-validate-for="rep_email" class="text-red"></div>
+			</div>
+		</div>
+	</div><!-- /row -->
+	<div class="flex flex-col lg:flex-row">
+		<div class="flex flex-col md:flex-row -mx-3 lg:mr-6">
+			<button type="button" class="btn__teal mt-4 mx-3" data-request="onAddRepresent">
+				Сохранить</button>
+		</div>
+	</div>
+</div>
+<div class="flex flex-col lg:flex-row" id="buttonAddRepresent">
+	<div class="flex flex-col md:flex-row -mx-3 lg:mr-6">
+		<button type="button" class="btn__teal mt-4 mx-3" onClick="$('#addRepresentForm').show('200'); $('#buttonAddRepresent').hide('100');">
+			<img width="15" height="15" src="{{ 'assets/img/plus-solid.svg'|theme }}" alt="">
+			Добавить представителя</button>
+	</div>
+</div>

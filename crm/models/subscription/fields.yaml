@@ -1,0 +1,12 @@
+fields:
+    company:
+        label: Компания
+        nameFrom: title
+        descriptionFrom: description
+        span: auto
+        type: relation
+    expires_at:
+        label: 'Доступ до'
+        mode: datetime
+        span: auto
+        type: datepicker

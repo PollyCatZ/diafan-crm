@@ -1,0 +1,11 @@
+{% if this.page.id == 'set-company' %}
+	{% partial __SELF__~"::page_set-company" company = user.company %}
+{% elseif this.page.id == 'set-smtp' %}
+	{% partial __SELF__~"::page_set-smtp" smtp = user.company.smtp %}
+{% elseif this.page.id == 'set-partners' %}
+	{% partial __SELF__~"::page_set-partners" partners = user.company.partners %}
+{% elseif this.page.id == 'set-add_partner' %}
+	{% partial __SELF__~"::page_add-partner" %}
+{% elseif this.page.id == 'set-edit_partner' %}
+	{% partial __SELF__~"::page_add-partner" edit = true company = __SELF__.company %}
+{% endif %}

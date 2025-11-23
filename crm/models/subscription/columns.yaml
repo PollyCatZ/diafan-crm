@@ -1,0 +1,17 @@
+columns:
+    user:
+        label: Пользователи
+        searchable: true
+        select: email
+        relation: user
+    company:
+        label: Компания
+        searchable: true
+        select: title
+        relation: company
+    expires_at:
+        label: Истекает
+        type: datetime
+        searchable: true
+        format: 'd.m.Y H:i'
+

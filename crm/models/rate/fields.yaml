@@ -1,0 +1,9 @@
+fields:
+    text:
+        label: 'Название тарифа'
+        span: left
+        type: text
+    amount:
+        label: 'Стоимость тарифа'
+        span: left
+        type: number

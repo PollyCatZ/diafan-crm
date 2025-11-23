@@ -1,0 +1,27 @@
+{% for represent in represents %}				
+	<div class="my-4">
+		<label for="represent_{{ represent.id }}" class="text-purple-darkest select-none cursor-pointer remember__wrap">
+			<input name="represent" id="represent_{{ represent.id }}" type="checkbox" class="hidden" value="{{ represent.id }}">
+			<span
+				class="check__square border border-grey-light w-4 h-4 inline-block relative align-bottom mr-4 relative rounded">
+			</span>{{ represent.name }}
+		</label>
+	</div>
+{% else %}
+	<div class="my-4">Представители отсутствуют.</div>
+{% endfor %}
+<div data-validate-for="represent" class="text-red"></div>
+{% if represents.count() > 0 %}
+<div class="my-4 mt-10">
+	<label for="signature" class="text-purple-darkest select-none cursor-pointer remember__wrap">
+		<input name="status" id="signature" type="checkbox" class="hidden" value="1">
+		<span
+			class="check__square border border-grey-light w-4 h-4 inline-block relative align-bottom mr-4 relative rounded">
+		</span>Отправить с подписью и печатью
+	</label>
+</div>
+
+<div class="flex flex-col md:flex-row">
+	<button type="submit" class="btn__teal mt-4 mx-3" data-request="onSendPartnerMail" data-request-validate="" data-request-flash>Отправить клиенту</button>
+</div>
+{% endif %}

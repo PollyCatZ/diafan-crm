@@ -1,0 +1,24 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    document_number:
+        label: Номер платежного поручения в банке партнера
+    company:
+        label: Компания
+        type: relation
+    partner:
+        label: Партнер
+        type: relation
+    amount:
+        label: Сумма платежа
+        type: number
+    partner_inn:
+        label: ИНН партнера
+    company_inn:
+        label: ИНН компании
+    document_created_at:
+        label: Поручение создано
+        type: datetime
+        mode: date

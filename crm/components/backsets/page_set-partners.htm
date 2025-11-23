@@ -1,0 +1,60 @@
+<div class="container mx-auto bg-white mt-6 mb-8 p-4 pt-6 pb-12 text-pursettingsple-darkest rounded">
+    <form data-request="onSearch" data-request-loading
+          class="flex w-full flex-col lg:flex-row justify-between items-start lg:items-center items-end search">
+        <div class="flex items-start md:items-center w-full lg:w-auto justify-start flex-col md:flex-row py-5">
+            <div class="flex">
+                <h1 class="text-lg font-segoe-semi-bold mr-2 mb-4 md:mb-0 lg:mt-0 lg:w-auto">КОНТРАГЕНТЫ</h1>
+                <span
+                    class="mr-8 text-red">{% if partners.count() > 0 %}{{ partners.count() }}{% else %}0{% endif %}</span>
+            </div>
+            <div class="flex items-center border w-full lg:w-auto border-grey-light rounded">
+				<span class="p-2"><img src="https://job-starter.ru/themes/default/assets/img/search.png"
+                                       alt="search_icon"></span>
+                <input name="q" type="text" class="opacity-75 sm:w-80 p-2" autocomplete="off"
+                       placeholder="Быстрый поиск"
+                       value="" data-track-input data-request="onSearch">
+            </div>
+        </div>
+        <div class="w-full flex items-center lg:justify-between justify-center">
+            <a href="{{ 'set/add_partner'|page }}"
+               class="btn__teal bg-teal mt-1 mx-2 w-full lg:w-auto ml-0 lg:ml-auto no-underline">Добавить
+                контрагента</a>
+            <div class="">
+                <p class="btn__purple bg-purple mt-1 mx-2 w-full lg:w-auto ml-0 lg:ml-auto no-underline uploadBtn"
+                   style="cursor: pointer;" onclick="uploadButton(this)">Загрузить
+                    выписку из банка</p>
+                <input data-request="onGetBankBill"
+                       data-request-complete="$(this).val('')"
+                       data-request-success="window.location.reload();"
+                       data-request-files type="file"
+                       data-request-flash
+                       name="bankBill"
+                       class="btn__purple bankBillInput" style="display: none">
+            </div>
+        </div>
+    </form>
+
+    <div class="mt-6 border overflow-hidden mt-6 border-b-0 border-l-0 border-r-0 rounded overflow-x-auto w-full">
+        <table class="w-full text-left relative border-l border-r border-grey-light">
+            <thead class="text-white font-segoe text-sm">
+            <tr>
+                <th class="p-3 bg-purple-darkest px-4">
+                    Название организации
+                </th>
+                <th class="p-3 bg-purple-darkest px-4">
+                    Задолженность
+                </th>
+                <th class="p-3 bg-purple-darkest px-4">
+                    Авансовые платежи
+                </th>
+                <th class="p-3 bg-purple-darkest px-4">
+                    Дополнительно
+                </th>
+            </tr>
+            </thead>
+            <tbody id="partnerList">
+            {% partial __SELF__~"::make_partnerlist" partners = partners %}
+            </tbody>
+        </table>
+    </div>
+</div> <!-- /container -->

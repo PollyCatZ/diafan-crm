@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: wms.crm::lang.partner_payment_orders.singular
+
+# Model Form Field configuration
+form: $/wms/crm/models/partnerpaymentorder/fields.yaml
+
+# Model Class name
+modelClass: Wms\Crm\Models\PartnerPaymentOrder
+
+# Default redirect location
+defaultRedirect: wms/crm/partnerpaymentorder
+
+# Create page
+create:
+    title: wms.crm::lang.form.create_title
+    redirect: wms/crm/partnerpaymentorder/update/:id
+    redirectClose: wms/crm/partnerpaymentorder
+
+# Update page
+update:
+    title: wms.crm::lang.form.update_title
+    redirect: wms/crm/partnerpaymentorder
+    redirectClose: wms/crm/partnerpaymentorder
+
+# Preview page
+preview:
+    title: wms.crm::lang.form.preview_title

@@ -1,0 +1,220 @@
+1.0.1:
+    - 'First version of Crm'
+1.0.2:
+    - 'Create addresses table, that contains data for orders and workers'
+    - create_addresses_table.php
+1.0.3:
+    - 'Create orders table, that contains data for orders'
+    - create_orders_table.php
+1.0.4:
+    - 'Create workers table, that contains data for workers'
+    - create_workers_table.php
+1.0.6:
+    - 'Create workers payments table, that contains data of workers payments'
+    - create_payments_table.php
+1.0.7:
+    - 'Created table wms_crm_order_review'
+    - builder_table_create_wms_crm_order_review.php
+1.0.8:
+    - 'Created table wms_crm_companies'
+    - builder_table_create_wms_crm_companies.php
+1.0.9:
+    - 'Created table wms_crm_company_subscriptions'
+    - builder_table_create_wms_crm_company_subscriptions.php
+1.0.10:
+    - 'Updated table wms_crm_order_review'
+    - builder_table_update_wms_crm_order_reviews.php
+1.0.11:
+    - 'Created table wms_crm_sms_packs'
+    - builder_table_create_wms_crm_sms_packs.php
+1.0.12:
+    - 'Created table wms_crm_company_sms_limits'
+    - builder_table_create_wms_crm_company_sms_limits.php
+1.0.13:
+    - 'Created table wms_crm_rates'
+    - builder_table_create_wms_crm_rates.php
+1.0.14:
+    - 'Fill rates model'
+    - seeder1014.php
+1.0.15:
+    - 'Fill sms packs'
+    - seeder1015.php
+1.0.16:
+    - 'Created table wms_crm_bets'
+    - builder_table_create_wms_crm_bets.php
+1.0.17:
+    - 'Updated table wms_crm_workers'
+    - builder_table_update_wms_crm_workers.php
+1.0.18:
+    - 'Created table wms_crm_plans'
+    - builder_table_create_wms_crm_plans.php
+1.0.19:
+    - 'Created table wms_crm_services'
+    - builder_table_create_wms_crm_services.php
+1.0.20:
+    - 'Fill services'
+    - seeder1020.php
+1.0.21:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders.php
+1.0.22:
+    - 'Created table wms_crm_order_details'
+    - builder_table_create_wms_crm_order_details.php
+1.0.23:
+    - 'Add extra fields to user'
+    - add_field_to_rainlab_user.php
+1.0.24:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details.php
+1.0.25:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_2.php
+1.0.26:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders_2.php
+1.0.27:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders_3.php
+1.0.28:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders_4.php
+1.0.29:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_3.php
+1.0.30:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_4.php
+1.0.31:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders_5.php
+1.0.32:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders_6.php
+1.0.33:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_5.php
+1.0.34:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_6.php
+1.0.35:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_7.php
+1.0.36:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_8.php
+1.0.37:
+    - 'Created table wms_crm_order_workers'
+    - builder_table_create_wms_crm_order_workers.php
+1.0.38:
+    - 'Updated table wms_crm_plans'
+    - builder_table_update_wms_crm_plans.php
+1.0.39:
+    - 'Add fulltext index'
+    - migration1039.php
+1.0.40:
+    - 'Add fulltext index'
+    - migration1040.php
+1.0.41:
+    - 'Add fulltext index'
+    - migration1041.php
+1.0.42:
+    - 'Updated table wms_crm_orders'
+    - builder_table_update_wms_crm_orders_7.php
+1.0.43:
+    - 'Updated table wms_crm_payments'
+    - builder_table_update_wms_crm_payments.php
+1.0.44:
+    - 'Updated table wms_crm_payments'
+    - builder_table_update_wms_crm_payments_2.php
+1.0.45:
+    - 'Updated table wms_crm_payments'
+    - builder_table_update_wms_crm_payments_3.php
+1.0.46:
+    - 'Updated table wms_crm_payments'
+    - builder_table_update_wms_crm_payments_4.php
+1.0.47:
+    - 'Updated table wms_crm_order_reviews'
+    - builder_table_update_wms_crm_order_reviews_2.php
+1.0.48:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_9.php
+1.0.49:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_10.php
+1.0.50:
+    - 'add bank card'
+    - migration1050.php
+1.0.51:
+    - 'Updated table wms_crm_companies'
+    - builder_table_update_wms_crm_companies.php
+1.0.52:
+    - 'Created table wms_crm_partners'
+    - builder_table_create_wms_crm_partners.php
+1.0.53:
+    - 'Created table wms_crm_represents'
+    - builder_table_create_wms_crm_represents.php
+1.0.54:
+    - 'Created table wms_crm_partner_services'
+    - builder_table_create_wms_crm_partner_services.php
+1.0.55:
+    - 'Created table wms_crm_test'
+    - builder_table_create_wms_crm_test.php
+1.0.56:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_11.php
+1.0.57:
+    - 'Updated table wms_crm_order_details'
+    - builder_table_update_wms_crm_order_details_12.php
+1.0.58:
+    - 'Updated table wms_crm_partners'
+    - builder_table_update_wms_crm_partners.php
+1.0.59:
+    - 'Created table wms_crm_company_smtp'
+    - builder_table_create_wms_crm_company_smtp.php
+1.0.60:
+    - 'Add single fields for KS and RS bill bank'
+    - add_field_ks_and_rs_to_wms_partners.php
+1.0.61:
+    - 'Add single fields ks and rs into companies'
+    - add_field_ks_and_rs_to_wms_companies.php
+1.0.62:
+    - 'Add fields to companies and partners table'
+    - add_field_fullname_to_wms_companies.php
+    - add_field_fullname_to_wms_partners.php
+1.0.63:
+    - 'Add field ogrn to companies and partners'
+    - add_field_ogrn_to_wms_companies.php
+    - add_field_ogrn_to_wms_partners.php
+1.0.64:
+    - 'Add fields debt and down_payments'
+    - add_field_debt_payment_down_wms_companies.php
+1.0.65:
+    - 'Add check to order if its paid'
+    -
+1.0.66:
+    - 'Add bank title to wms companies'
+    - add_field_bank_title_wms_companies.php
+1.0.67:
+    - 'Add is iad to order details'
+    - add_field_is_paid_to_wms_order_details.php
+1.0.68:
+    - 'Add order transaction table'
+    - create_order_transactions_table.php
+1.0.69:
+    - 'add_field_city_to_wms_companiess'
+    - add_field_city_to_wms_companies.php
+1.0.70:
+    - 'create_  documents_table'
+    - create_documents_table.php
+1.0.71:
+    - 'add_field_order_id_to documents table'
+    - add_field_order_id_to_documents_table.php
+1.0.72:
+    - 'add field bookkeeperName wms companies'
+    - add_field_bookkeeperName_wms_companies.php
+1.1.0:
+    - add Partner payment orders
+    - create_partner_payment_orders_table.php
+1.1.1:
+    - 'add field title to documents'
+    - add_field_title_to_documents_table.php

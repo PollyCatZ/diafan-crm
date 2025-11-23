@@ -1,0 +1,9 @@
+fields:
+    count:
+        label: 'Количество СМС'
+        span: left
+        type: number
+    amount:
+        label: 'Стоимость пакета'
+        span: left
+        type: number

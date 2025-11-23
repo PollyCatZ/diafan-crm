@@ -1,0 +1,79 @@
+<div class="container mx-auto bg-white mt-6 mb-8 p-4 pt-6 pb-12 text-purple-darkest rounded">
+	<h1 class="text-lg border-b border-grey-light pb-4 font-segoe-semi-bold">
+		НАСТРОЙКА ОРГАНИЗАЦИИ
+	</h1>
+	<form class="border-b border-grey-light pb-10 mb-8" data-request="onSaveMySmtp" data-request-validate="" autocomplete="off" data-request-files>
+		
+		<h3 class="text-base font-segoe-semi-bold pt-6 text-purple-darkest">
+			1. Настройки SMTP
+		</h3>
+		<div class="flex mt-6 flex-col lg:flex-row">
+			<div class="mb-4 lg:flex-1 lg:mr-8">
+				<div>
+					<label for="" class="text-purple-darkest mb-2 block text-bold">Хост<span
+								class="text-red text-base">*</span></label>
+				</div>
+				<div>
+					<input name="host" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					       autocomplete="off" value="{{ smtp.host }}">
+					<div data-validate-for="host" class="text-red"></div>
+				</div>
+			</div>
+			
+			<div class="mb-4 lg:flex-1 lg:mr-8">
+				<div>
+					<label for="" class="text-purple-darkest mb-2 block text-bold">Порт<span
+								class="text-red text-base">*</span></label>
+				</div>
+				<div>
+					<input name="port" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					       autocomplete="off" value="{{ smtp.port }}">
+					<div data-validate-for="port" class="text-red"></div>
+				</div>
+			</div>
+			<div class="mb-4 lg:flex-1">
+				<div>
+					<label for="" class="text-purple-darkest mb-2 block text-bold">SSL / TLS<span
+								class="text-red text-base">*</span></label>
+				</div>
+				<div>
+					<input name="secure" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					       autocomplete="off" value="{{ smtp.secure }}">
+					<div data-validate-for="secure" class="text-red"></div>
+				</div>
+			</div>
+			
+		</div> <!-- /row -->
+		
+		<div class="flex mt-6 flex-col lg:flex-row">
+			<div class="mb-4 lg:flex-1 lg:mr-8">
+				<div>
+					<label for="" class="text-purple-darkest mb-2 block text-bold">Логин <span
+								class="text-red text-base">*</span></label>
+				</div>
+				<div>
+					<input name="login" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					       autocomplete="off" value="{{ smtp.login }}">
+					<div data-validate-for="login" class="text-red"></div>
+				</div>
+			</div>
+			
+			<div class="mb-4 lg:flex-1">
+				<div>
+					<label for="" class="text-purple-darkest mb-2 block">Пароль <span class="text-red text-base">*</span></label>
+				</div>
+				<div>
+					<input name="password" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					       autocomplete="off" value="{{ smtp.password }}">
+					<div data-validate-for="password" class="text-red"></div>
+				</div>
+			</div>
+		</div> <!-- /row -->
+		
+
+		<div class="flex flex-col md:flex-row">
+			<a href="https://job-starter.ru/workers" class="btn__grey mt-4 mr-3 no-underline">Отмена</a>
+			<button type="submit" class="btn__teal mt-4 mx-3">Сохранить изменения</button>
+		</div>
+	</form>
+</div> <!-- /container -->

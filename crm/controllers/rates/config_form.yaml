@@ -1,0 +1,10 @@
+name: Rates
+form: $/wms/crm/models/rate/fields.yaml
+modelClass: Wms\Crm\Models\Rate
+defaultRedirect: wms/crm/rates
+create:
+    redirect: 'wms/crm/rates/update/:id'
+    redirectClose: wms/crm/rates
+update:
+    redirect: wms/crm/rates
+    redirectClose: wms/crm/rates

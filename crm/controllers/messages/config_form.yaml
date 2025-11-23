@@ -1,0 +1,10 @@
+name: Messages
+form: $/wms/crm/models/smspack/fields.yaml
+modelClass: Wms\Crm\Models\SmsPack
+defaultRedirect: wms/crm/messages
+create:
+    redirect: 'wms/crm/messages/update/:id'
+    redirectClose: wms/crm/messages
+update:
+    redirect: wms/crm/messages
+    redirectClose: wms/crm/messages

@@ -1,0 +1,9 @@
+columns:
+    count:
+        label: 'Количество СМС'
+        type: number
+        width: 10%
+    amount:
+        label: 'Стоимость пакета'
+        type: number
+        width: 10%

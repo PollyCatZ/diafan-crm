@@ -1,0 +1,8 @@
+{
+    "require": {
+        "zelenin/smsru": "~4",
+        "fomvasss/laravel-dadata": "^2.0",
+        "phpoffice/phpword": "^0.18.3",
+        "mpdf/mpdf": "^8.0"
+    }
+}

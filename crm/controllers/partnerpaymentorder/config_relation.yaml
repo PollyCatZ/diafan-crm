@@ -1,0 +1,74 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+
+# ===================================
+#  HasMany relation configs
+
+
+#comments:
+#    label: Comment
+#    manage:
+#        form: $/wms/blog/models/comment/fields.yaml
+#        list: $/wms/blog/models/comment/columns.yaml
+#    view:
+#        list: $/wms/blog/models/comment/columns.yaml
+#        toolbarButtons: create|delete
+
+
+# ===================================
+#  BelongsToMany relation configs
+
+
+#roles:
+#    label: Role
+#    view:
+#        list: $/wms/user/models/role/columns.yaml
+#        toolbarButtons: add|remove
+#    manage:
+#        list: $/wms/user/models/role/columns.yaml
+#        form: $/wms/user/models/role/fields.yaml
+
+
+# ===================================
+#  BelongsToMany(withPivot) relation configs
+
+
+#roles:
+#    label: Role
+#    view:
+#        list: $/wms/user/models/role/columns.yaml
+#    manage:
+#        list: $/wms/user/models/role/columns.yaml
+#    pivot:
+#        form: $/wms/user/models/role/fields.yaml
+
+
+# ===================================
+#  BelongsTo relation configs
+
+
+#person:
+#    label: Person
+#    view:
+#        form: $/wms/user/models/person/fields.yaml
+#        toolbarButtons: link|unlink
+#    manage:
+#        form: $/wms/user/models/person/fields.yaml
+#        list: $/wms/user/models/person/columns.yaml
+
+
+# ===================================
+#  HasOne relation configs
+
+
+#phone:
+#    label: Phone
+#    view:
+#        form: $/wms/user/models/phone/fields.yaml
+#        toolbarButtons: update|delete
+#    manage:
+#        form: $/wms/user/models/phone/fields.yaml
+#        list: $/wms/user/models/phone/columns.yaml
+

@@ -1,0 +1,69 @@
+<div class="mt-4">
+	{% for service in services %}
+		<div class="p-1">
+			{{ loop.index }} - {{ service.service }} {{ service.price }}<button type="button" data-request="onDelService" data-request-data="service_id: '{{ service.id }}'" data-request-confirm="Вы действительно хотите удалить услугу?" class="pr-6 pl-3"><span class="flex items-center justify-center w-8 h-8 mx-auto cursor-pointer rounded-full"><img src="{{ 'assets/img/times.png'|theme }}"></span></button>
+		</div>
+	{% else %}
+		Услуги отсутствуют.
+	{% endfor %}
+</div>
+<div id="addServicesForm" style="display: none;">
+	<div class="flex mt-6 flex-col lg:flex-row">
+		<div class="mb-4 lg:flex-1 lg:mr-8">
+			<div>
+				<label for="" class="text-purple-darkest mb-2 block text-bold">Услуга</label>
+			</div>
+			<div>
+				<input name="service_service" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					autocomplete="off" value="">
+				<div data-validate-for="service_service" class="text-red"></div>
+			</div>
+		</div>
+
+		<div class="mb-4 lg:flex-1 lg:mr-8">
+			<div>
+				<label for="" class="text-purple-darkest mb-2 block text-bold">Стоимость</label>
+			</div>
+			<div>
+				<input name="service_price" type="text" class="border border-grey-light opacity-75 w-full p-2 rounded"
+					autocomplete="off" value="">
+				<div data-validate-for="service_price" class="text-red"></div>
+			</div>
+		</div>
+
+		<div class="mb-4 lg:flex-1 lg:mr-8">
+			<div class="w-full"></div>
+		</div>
+	</div> <!-- /row -->
+	<div class="flex flex-col md:flex-row -mx-3 mt-1 lg:mr-6">
+		<button type="button" class="btn__teal mt-1 mx-3" data-request="onAddService">
+			Сохранить</button>
+	</div>
+</div>
+
+<div class="flex mt-2 flex-col lg:flex-row" id="buttonAddService">
+	<div class="flex flex-col md:flex-row -mx-3 mt-1 lg:mr-6">
+		<button type="button" class="btn__teal mt-1 mx-3" onClick="$('#addServicesForm').show('200'); $('#buttonAddService').hide('100');">
+			<img width="15" height="15" src="{{ 'assets/img/plus-solid.svg'|theme }}" alt="">
+			Добавить услугу</button>
+	</div>
+	<div class="flex flex-col md:flex-row -mx-3 mt-1">
+		<button type="button" class="btn__purple mt-1 mx-3" data-request-flash data-request="onMakeAgreement" data-attach-loading>Составить договор</button>
+	</div>
+</div>
+
+<div class="w-1/2 my-3 text-grey text-sm">
+	Важно! Система формирует шаблонный договор, он создан для ознакомительных целей. Убедитесь, что он вам подходит. Площадка job-starter.ru не несет ответсвенности перед третьими лицами.
+</div>
+{% if company.doc %}
+	<div class="flex mt-2 flex-col">
+		<a href="{{ company.doc.getPath() }}" class="py-1">Скачать договор (от {{ company.doc.updated_at|date('d-m-Y') }}).docx</a>
+		<a href="{{ company.pdf.getPath() }}" class="py-1">Скачать договор (от {{ company.doc.updated_at|date('d-m-Y') }}).pdf</a>
+	</div>
+{% endif %}
+{% if company.doc_with_signature %}
+	<div class="flex mt-2 flex-col">
+		<a href="{{ company.doc_with_signature.getPath() }}" class="py-1">Скачать с подписью договор (от {{ company.doc_with_signature.updated_at|date('d-m-Y') }}).docx</a>
+		<a href="{{ company.pdf_with_signature.getPath() }}" class="py-1">Скачать с подписью договор (от {{ company.doc_with_signature.updated_at|date('d-m-Y') }}).pdf</a>
+	</div>
+{% endif %}

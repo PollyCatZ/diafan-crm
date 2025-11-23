@@ -1,0 +1,21 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    id:
+        label: wms.crm::lang.form.id
+        searchable: true
+        width: 5%
+    document_number:
+        label: Номер платежного поручения в банке партнера
+    amount:
+        label: Сумма платежа
+        type: number
+    partner_inn:
+        label: ИНН партнера
+    company_inn:
+        label: ИНН компании
+    document_created_at:
+        label: Поручение создано
+        type: date

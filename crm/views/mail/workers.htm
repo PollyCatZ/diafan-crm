@@ -1,0 +1,9 @@
+На ваш заказ назначены следующие исполнители:
+
+{% if brigadier %}
+	Бригадир: {{ brigadier.name }} {{ brigadier.surname }}
+{% endif %}
+
+{% for worker in workers %}
+	{{ loop.index }}. {{ worker.name }} {{ worker.surname }} {{ worker.profile.passport_data }}
+{% endfor %}

@@ -1,0 +1,7 @@
+<p>Добрый день!</p>
+<p>Напоминаем про задолженность по предоставленным услугам:</p>
+{% for service in services %}
+    Название услуги : {{ service.service }} / Цена : {{ service.price }}<br>
+{% endfor %}
+
+

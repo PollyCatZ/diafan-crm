@@ -1,0 +1,9 @@
+columns:
+    text:
+        label: Название
+        type: text
+        width: 10%
+    amount:
+        label: Стоимость
+        type: number
+        width: 10%

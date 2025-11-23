@@ -1,0 +1,23 @@
+plugin:
+    name: 'wms.crm::lang.plugin.name'
+    description: 'wms.crm::lang.plugin.description'
+    author: WMS
+    icon: oc-icon-adn
+    homepage: ''
+permissions:
+    wms.crm:
+        tab: 'wms.crm::lang.plugin.name'
+        label: 'wms.crm::lang.plugin.description'
+navigation:
+    main-menu-item:
+        label: Тарифы
+        url: wms/crm/rates
+        icon: icon-dollar
+    main-menu-item2:
+        label: 'Пакеты СМС'
+        url: wms/crm/messages
+        icon: icon-mobile-phone
+    main-menu-item3:
+        label: Подписки
+        url: wms/crm/subscriptions
+        icon: icon-calendar
